@@ -70,3 +70,6 @@ The source files in this repository were created on **December 31, 2026**.
 Earlier completion dates should only be added when supported by actual project
 work or existing records. Git commit dates reflect when commits are genuinely
 created; they are not backdated.
+
+See [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) for the dated implementation
+record and the remaining assignment stages.

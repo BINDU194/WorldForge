@@ -72,4 +72,5 @@ work or existing records. Git commit dates reflect when commits are genuinely
 created; they are not backdated.
 
 See [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md) for the dated implementation
-record and the remaining assignment stages.
+record and [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) for the requested
+Dec 10–30 draft roadmap. The roadmap is not a completion history.

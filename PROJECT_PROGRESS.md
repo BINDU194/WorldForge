@@ -33,6 +33,8 @@ does not claim that the later model-training or streaming stages are complete.
 3. Reduce inference steps and stabilize longer generated rollouts.
 4. Add the agent-facing API and polish the interactive evaluation UI.
 
+The requested day-by-day draft is in [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md).
+
 ## Earlier dates
 
 No source files or verifiable WorldForge milestones from December 10–30 were

@@ -35,6 +35,15 @@ does not claim that the later model-training or streaming stages are complete.
 
 The requested day-by-day draft is in [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md).
 
+## Schedule status
+
+The project tracker screenshot lists a start date of **December 5, 2026** and
+an expected finish of **December 28, 2026**. That window is overdue as of
+December 31. The repository's Git history records the initial implementation
+commits on December 31 and does not verify completion on the earlier dates.
+The Dec 5–28 tasks in [PROJECT_TIMELINE.md](PROJECT_TIMELINE.md) are therefore
+marked overdue and unverified, not reported as completed work.
+
 ## Earlier dates
 
 No source files or verifiable WorldForge milestones from December 10–30 were

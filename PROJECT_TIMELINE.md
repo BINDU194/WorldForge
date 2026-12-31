@@ -34,3 +34,44 @@ as of December 31, 2026 in [PROJECT_PROGRESS.md](PROJECT_PROGRESS.md).
 
 Update an entry to completed only when that work has actually been performed
 and can be supported by the project artifacts or records.
+
+## Overdue tracker window: Dec 5–28, 2026
+
+The project tracker screenshot lists **Dec 5, 2026** as the start date and
+**Dec 28, 2026** as the expected finish. As of Dec 31, this window is overdue.
+The tasks below break the existing simulator scope into small daily targets.
+Every target is **overdue; completion on that date is unverified**. The
+repository's Git history records its initial implementation commits on Dec 31,
+so the current code must not be treated as proof that these tasks were
+completed during the earlier window.
+
+| Target date | Small planned task | Status |
+| --- | --- | --- |
+| Dec 5 | Confirm project goal and prototype scope | Overdue; completion unverified |
+| Dec 6 | List user actions and expected simulation outcomes | Overdue; completion unverified |
+| Dec 7 | Sketch the grid, start, goal, and wall layout | Overdue; completion unverified |
+| Dec 8 | Define the action names and coordinate convention | Overdue; completion unverified |
+| Dec 9 | Define world configuration and validation rules | Overdue; completion unverified |
+| Dec 10 | Implement basic grid movement | Overdue; completion unverified |
+| Dec 11 | Add boundary and wall collision handling | Overdue; completion unverified |
+| Dec 12 | Add goal detection and step rewards | Overdue; completion unverified |
+| Dec 13 | Add stochastic action-slip behavior | Overdue; completion unverified |
+| Dec 14 | Make seeded simulation runs repeatable | Overdue; completion unverified |
+| Dec 15 | Add action-sequence rollout support | Overdue; completion unverified |
+| Dec 16 | Add command-line simulation entry point | Overdue; completion unverified |
+| Dec 17 | Create the server-side simulation session | Overdue; completion unverified |
+| Dec 18 | Expose the current state through an HTTP endpoint | Overdue; completion unverified |
+| Dec 19 | Add the single-action step endpoint | Overdue; completion unverified |
+| Dec 20 | Add reset options and input validation | Overdue; completion unverified |
+| Dec 21 | Add bounded rollout requests | Overdue; completion unverified |
+| Dec 22 | Build the browser grid visualization | Overdue; completion unverified |
+| Dec 23 | Connect browser controls to simulation actions | Overdue; completion unverified |
+| Dec 24 | Show step count, reward, and episode status | Overdue; completion unverified |
+| Dec 25 | Add action history and rollout controls | Overdue; completion unverified |
+| Dec 26 | Handle API errors in the browser interface | Overdue; completion unverified |
+| Dec 27 | Add focused simulator, server, and asset tests | Overdue; completion unverified |
+| Dec 28 | Run verification and prepare the project handoff | Overdue; completion unverified |
+
+This is a retrospective task breakdown, not a completion log. Update a row
+only when date-specific evidence or the user's records support marking it
+complete; otherwise keep the overdue/unverified status.

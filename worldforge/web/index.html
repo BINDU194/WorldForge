@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7f8">
+    <meta name="description" content="Explore action-conditioned world simulation with WorldForge.">
+    <title>WorldForge — Interactive Simulator</title>
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <header class="topbar">
+      <a class="brand" href="/" aria-label="WorldForge home">
+        <span class="brand-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></span>
+        <span>WorldForge</span>
+      </a>
+      <span class="topbar-note">ACTION-CONDITIONED WORLD MODEL</span>
+      <a class="topbar-link" href="https://github.com/" target="_blank" rel="noreferrer">GitHub <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <main class="page">
+      <section class="intro">
+        <div>
+          <p class="eyebrow"><span class="status-dot"></span> LOCAL SIMULATOR · PROTOTYPE</p>
+          <h1>Shape the world<br>with every action.</h1>
+          <p class="intro-copy">Explore how a world responds to movement. Choose an action, watch the state evolve, and replay a seeded rollout.</p>
+        </div>
+        <div class="prototype-note"><strong>Procedural baseline</strong><span>This demo uses grid-world dynamics—not a trained video diffusion model.</span></div>
+      </section>
+
+      <section class="workspace" aria-label="WorldForge simulator">
+        <div class="world-panel panel">
+          <div class="panel-heading">
+            <div><p class="eyebrow">ENVIRONMENT 01</p><h2>Warehouse grid</h2></div>
+            <span id="episode-status" class="state-pill">Ready</span>
+          </div>
+          <div class="canvas-wrap">
+            <canvas id="world-canvas" aria-label="Grid world showing the agent, walls, and goal"></canvas>
+          </div>
+          <div class="legend" aria-label="Map legend">
+            <span><i class="legend-agent"></i> Agent</span>
+            <span><i class="legend-goal"></i> Goal</span>
+            <span><i class="legend-wall"></i> Obstacle</span>
+          </div>
+          <div class="world-footer">
+            <span><span class="live-dot"></span> LIVE STATE</span>
+            <span id="position-label">Position: —</span>
+          </div>
+        </div>
+
+        <aside class="control-panel">
+          <section class="panel control-card">
+            <div class="panel-heading compact">
+              <div><p class="eyebrow">ACTION SPACE</p><h2>Choose a move</h2></div>
+              <span class="keyboard-hint">WASD / ↑↓←→</span>
+            </div>
+            <div class="dpad" role="group" aria-label="Movement actions">
+              <span></span><button class="action-button" data-action="north" aria-label="Move north">↑</button><span></span>
+              <button class="action-button" data-action="west" aria-label="Move west">←</button>
+              <button class="action-button wait-button" data-action="wait" aria-label="Wait">·</button>
+              <button class="action-button" data-action="east" aria-label="Move east">→</button>
+              <span></span><button class="action-button" data-action="south" aria-label="Move south">↓</button><span></span>
+            </div>
+            <div class="control-divider"></div>
+            <label class="slider-label" for="slip-range"><span>Action slip</span><strong id="slip-value">10%</strong></label>
+            <input id="slip-range" type="range" min="0" max="50" value="10" step="5">
+            <p class="helper-text">Chance that a movement resolves in a different direction.</p>
+            <div class="button-row">
+              <button id="reset-button" class="button button-secondary">Reset world</button>
+              <button id="rollout-button" class="button button-primary">Run rollout <span aria-hidden="true">→</span></button>
+            </div>
+            <p id="error-message" class="error-message" role="status" hidden></p>
+          </section>
+
+          <section class="metrics" aria-label="Episode metrics">
+            <article class="metric-card"><span>STEPS</span><strong id="step-count">0</strong></article>
+            <article class="metric-card"><span>REWARD</span><strong id="reward-total">0.00</strong></article>
+            <article class="metric-card"><span>MODEL</span><strong class="model-tag">Stochastic</strong></article>
+          </section>
+
+          <section class="panel activity-panel">
+            <div class="panel-heading compact">
+              <div><p class="eyebrow">EPISODE TRACE</p><h2>Recent actions</h2></div>
+              <span id="trace-count" class="trace-count">0</span>
+            </div>
+            <ol id="action-log" class="action-log"><li class="empty-log">Your sampled actions will appear here.</li></ol>
+          </section>
+        </aside>
+      </section>
+
+      <footer class="page-footer">
+        <span>WorldForge · Action-conditioned generative world-model simulator</span>
+        <span>Prototype build · December 31, 2026</span>
+      </footer>
+    </main>
+  </body>
+</html>

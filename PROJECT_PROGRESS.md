@@ -1,9 +1,17 @@
 # WorldForge project progress
 
-**Progress recorded: December 31, 2026**
+**Progress updated: January 1, 2027**
 
-This entry records work actually present in the repository on this date. It
-does not claim that the later model-training or streaming stages are complete.
+The simulator implementation below was completed on December 31. The January 1
+entry records follow-up verification and reporting; it does not claim that the
+later model-training or streaming stages are complete.
+
+## January 1 update
+
+- Reran the automated test suite; all 11 tests pass.
+- Updated the Infotact Week 1 report with the verified December 31 work,
+  limitations, and test results.
+- No new simulator features or fixes were implemented today.
 
 ## Completed on December 31
 

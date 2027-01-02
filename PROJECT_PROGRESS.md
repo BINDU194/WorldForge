@@ -1,10 +1,18 @@
 # WorldForge project progress
 
-**Progress updated: January 1, 2027**
+**Progress updated: January 2, 2027**
 
 The simulator implementation below was completed on December 31. The January 1
-entry records follow-up verification and reporting; it does not claim that the
-later model-training or streaming stages are complete.
+and January 2 entries record follow-up verification and reporting; they do not
+claim that the later model-training or streaming stages are complete.
+
+## January 2 update
+
+- Reran the automated test suite; all 11 tests pass.
+- Confirmed the current repository state remains on the verified simulator
+  baseline with no new source or model-training implementation.
+- Recorded the daily verification without changing or backdating implementation
+  dates.
 
 ## January 1 update
 

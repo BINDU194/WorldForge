@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import random
+from collections import deque
 from dataclasses import dataclass
 from typing import Iterable, Literal
 
@@ -72,6 +73,45 @@ class WorldModel:
             position=self.config.start,
             done=self.config.start == self.config.goal,
         )
+
+    def shortest_path(
+        self,
+        start: tuple[int, int] | None = None,
+    ) -> list[Action]:
+        origin = self.config.start if start is None else start
+        if not self.config.in_bounds(origin) or origin in self.config.walls:
+            return []
+        if origin == self.config.goal:
+            return []
+
+        queue = deque([origin])
+        parent: dict[tuple[int, int], tuple[tuple[int, int], Action] | None] = {
+            origin: None
+        }
+
+        while queue:
+            position = queue.popleft()
+            for action in _CARDINAL_ACTIONS:
+                dx, dy = _MOVES[action]
+                candidate = (position[0] + dx, position[1] + dy)
+                if candidate in parent:
+                    continue
+                if not self.config.in_bounds(candidate) or candidate in self.config.walls:
+                    continue
+                parent[candidate] = (position, action)
+                if candidate == self.config.goal:
+                    path: list[Action] = []
+                    cursor = candidate
+                    while cursor != origin:
+                        previous = parent[cursor]
+                        if previous is None:
+                            break
+                        cursor, path_action = previous
+                        path.append(path_action)
+                    path.reverse()
+                    return path
+                queue.append(candidate)
+        return []
 
     def step(
         self,

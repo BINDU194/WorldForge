@@ -55,6 +55,10 @@ The local server exposes:
 - `POST /api/reset` — reset the episode; optionally pass
   `{"slip_probability":0.15,"seed":7}`.
 
+The state response includes `suggested_actions`, a shortest deterministic route
+around walls from the current position to the goal. The browser rollout control
+and command-line rollout fallback use this route.
+
 Invalid actions and malformed requests return a JSON error with an appropriate
 HTTP status.
 

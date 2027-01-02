@@ -8,11 +8,12 @@ claim that the later model-training or streaming stages are complete.
 
 ## January 2 update
 
-- Reran the automated test suite; all 11 tests pass.
-- Confirmed the current repository state remains on the verified simulator
-  baseline with no new source or model-training implementation.
-- Recorded the daily verification without changing or backdating implementation
-  dates.
+- Added shortest-path planning so rollouts route around walls instead of using a
+  naïve straight-line path.
+- Exposed suggested actions from the HTTP state snapshot and used that plan in
+  the browser rollout control and command-line rollout fallback.
+- Added simulator and server coverage for wall routing and unreachable goals.
+- Reran the automated test suite; all 13 tests pass.
 
 ## January 1 update
 

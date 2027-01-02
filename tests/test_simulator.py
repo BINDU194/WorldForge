@@ -52,6 +52,32 @@ class WorldModelTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "unknown action"):
             model.step(model.initial_state(), "jump")
 
+    def test_shortest_path_routes_around_walls(self) -> None:
+        model = WorldModel(WorldConfig(
+            width=3,
+            height=3,
+            start=(0, 1),
+            goal=(2, 1),
+            walls=frozenset({(1, 1)}),
+            slip_probability=0,
+        ))
+
+        path = model.shortest_path()
+
+        self.assertEqual(path, ["north", "east", "east", "south"])
+
+    def test_shortest_path_is_empty_for_unreachable_goal(self) -> None:
+        model = WorldModel(WorldConfig(
+            width=3,
+            height=1,
+            start=(0, 0),
+            goal=(2, 0),
+            walls=frozenset({(1, 0)}),
+            slip_probability=0,
+        ))
+
+        self.assertEqual(model.shortest_path(), [])
+
 
 if __name__ == "__main__":
     unittest.main()

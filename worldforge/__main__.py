@@ -10,6 +10,10 @@ from .simulator import ACTIONS, WorldModel
 
 
 def _goal_directed_actions(model: WorldModel, limit: int, seed: int | None) -> list[str]:
+    planned_path = model.shortest_path()
+    if planned_path:
+        return planned_path[:limit]
+
     rng = random.Random(seed)
     state = model.initial_state()
     actions: list[str] = []

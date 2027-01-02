@@ -40,6 +40,7 @@ class SimulationSession:
                 },
                 "state": asdict(self.state),
                 "history": [asdict(result) for result in self.history[-20:]],
+                "suggested_actions": self.model.shortest_path(self.state.position),
             }
 
     def reset(self, payload: dict[str, Any]) -> dict[str, Any]:

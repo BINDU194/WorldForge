@@ -58,6 +58,7 @@ class WorldForgeServerTests(unittest.TestCase):
         status, payload = self.request("GET", "/api/state")
         self.assertEqual(status, 200)
         self.assertEqual(payload["state"]["position"], [0, 0])
+        self.assertTrue(payload["suggested_actions"])
 
     def test_step_and_reset_update_the_session(self) -> None:
         status, stepped = self.request("POST", "/api/step", {"action": "east"})

@@ -170,11 +170,11 @@ elements.reset.addEventListener("click", () => run(() => request("/api/reset", {
 })));
 
 elements.rollout.addEventListener("click", () => {
-  const [x, y] = simulation.state.position;
-  const [goalX, goalY] = simulation.world.goal;
-  const actions = [];
-  for (let i = x; i < goalX; i += 1) actions.push("east");
-  for (let i = y; i < goalY; i += 1) actions.push("south");
+  const actions = simulation.suggested_actions || [];
+  if (actions.length === 0) {
+    setError(new Error(simulation.state.done ? "The episode is complete. Reset to plan a new rollout." : "No path to the goal is available."));
+    return;
+  }
   run(() => request("/api/rollout", { actions }));
 });
 
